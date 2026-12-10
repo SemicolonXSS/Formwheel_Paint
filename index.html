@@ -106,7 +106,7 @@ for(const eventName of ['pointerup','pointercancel'])c.addEventListener(eventNam
 },{capture:true});
 for(const id of ['undo','redo','clear','resize','load','save'])$(id).addEventListener('click',()=>{if(pending)cancelInsert()},{capture:true});
 
-document.onkeydown=e=>{if(e.target.matches('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?$('redo'):$('undo')).click()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('redo').click()}};try{const s=localStorage.getItem('formwheel-paint-draft');if(s){const im=new Image();im.onload=()=>{g.drawImage(im,0,0,c.width,c.height);checkpoint()};im.src=s}else checkpoint()}catch(e){checkpoint()}
+document.onkeydown=e=>{if(e.target.matches('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?$('redo'):$('undo')).click()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('redo').click()}};try{const s=localStorage.getItem('formwheel-paint-draft');if(s){const im=new Image();im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight;if(w>=50&&w<=3000&&h>=50&&h<=3000){c.width=w;c.height=h;$('w').value=w;$('h').value=h}g.drawImage(im,0,0,c.width,c.height);checkpoint()};im.src=s}else checkpoint()}catch(e){checkpoint()}
 })();
 </script><script>
 /* Secol Random 9 - additive tools */
