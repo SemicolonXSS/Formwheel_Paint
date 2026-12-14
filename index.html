@@ -73,6 +73,7 @@ $('insertFile').onchange=e=>{
  const url=URL.createObjectURL(f),image=new Image();
  image.onload=()=>{
   URL.revokeObjectURL(url);
+  if(activePointer!==null||down){alert('그리기를 마친 뒤 이미지를 다시 삽입해 주세요.');return}
   insertedBase=g.getImageData(0,0,c.width,c.height);
   const fit=Math.min(c.width*.65/image.width,c.height*.65/image.height,1);
   const baseW=Math.max(1,image.width*fit),baseH=Math.max(1,image.height*fit);
